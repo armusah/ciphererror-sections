@@ -1,0 +1,60 @@
+{% comment %}
+  ciphererror — Signal Bar Section
+  File: sections/ce-signal-bar.liquid
+{% endcomment %}
+
+<section class="ce-signal-bar">
+
+  {% for block in section.blocks %}
+    {% if block.type == 'stat' %}
+      <div class="ce-stat" {{ block.shopify_attributes }}>
+        <span class="ce-stat__value">{{ block.settings.value }}</span>
+        <span class="ce-stat__label">{{ block.settings.label }}</span>
+      </div>
+      {% unless forloop.last %}
+        <div class="ce-stat__divider"></div>
+      {% endunless %}
+    {% endif %}
+  {% endfor %}
+
+</section>
+
+{% schema %}
+{
+  "name": "CE — Signal Bar",
+  "tag": "section",
+  "max_blocks": 6,
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "Stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "Value",
+          "default": "002"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "current drop"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "CE — Signal Bar",
+      "blocks": [
+        { "type": "stat", "settings": { "value": "002", "label": "current drop" } },
+        { "type": "stat", "settings": { "value": "30", "label": "units total" } },
+        { "type": "stat", "settings": { "value": "12", "label": "remaining" } },
+        { "type": "stat", "settings": { "value": "0", "label": "restocks ever" } },
+        { "type": "stat", "settings": { "value": "FRI", "label": "drop day" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

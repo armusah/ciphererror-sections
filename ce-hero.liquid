@@ -1,0 +1,154 @@
+{% comment %}
+  ciphererror — Hero Section
+  File: sections/ce-hero.liquid
+  Add via: Shopify Admin → Online Store → Themes → Edit Code → Sections → Add new section → ce-hero.liquid
+{% endcomment %}
+
+<section class="ce-hero ce-border-bottom" style="display:grid;grid-template-columns:1fr 1fr;min-height:520px;">
+
+  <div class="ce-hero__left ce-padding" style="border-right:1px solid var(--ce-border);display:flex;flex-direction:column;justify-content:center;">
+
+    {% if section.settings.drop_tag != blank %}
+      <span class="ce-section-tag">// {{ section.settings.drop_tag }}</span>
+    {% endif %}
+
+    <h1 class="ce-hero__title" style="font-size:clamp(40px,5.5vw,72px);line-height:1.0;margin-bottom:16px;color:var(--ce-white);">
+      {{ section.settings.hero_line_1 }}<br/>
+      {{ section.settings.hero_line_2 }}<br/>
+      <span style="color:var(--ce-purple);">{{ section.settings.hero_line_3 }}</span>
+    </h1>
+
+    {% if section.settings.subtext != blank %}
+      <p style="font-family:var(--ce-font-mono);font-size:12px;color:var(--ce-gray-600);letter-spacing:0.05em;margin-bottom:32px;line-height:1.8;">
+        {{ section.settings.subtext }}
+      </p>
+    {% endif %}
+
+    <div style="display:flex;gap:12px;flex-wrap:wrap;align-items:center;">
+      {% if section.settings.cta_primary_label != blank %}
+        <a href="{{ section.settings.cta_primary_url }}" class="button button--primary ce-cut-corner">
+          {{ section.settings.cta_primary_label }}
+        </a>
+      {% endif %}
+      {% if section.settings.cta_secondary_label != blank %}
+        <a href="{{ section.settings.cta_secondary_url }}" class="button button--secondary">
+          {{ section.settings.cta_secondary_label }}
+        </a>
+      {% endif %}
+    </div>
+
+  </div>
+
+  <div class="ce-hero__right ce-glitch-wrap" style="background:var(--ce-black-mid);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+
+    {% if section.settings.hero_image != blank %}
+      <img
+        src="{{ section.settings.hero_image | image_url: width: 900 }}"
+        alt="{{ section.settings.hero_image.alt | default: 'ciphererror drop' }}"
+        width="900"
+        loading="eager"
+        style="width:100%;height:100%;object-fit:cover;display:block;"
+      />
+    {% else %}
+      <div style="text-align:center;">
+        <div style="width:200px;height:260px;border:1px solid var(--ce-border);display:flex;align-items:center;justify-content:center;margin:0 auto 12px;">
+          <span style="font-size:10px;color:var(--ce-gray-900);letter-spacing:3px;">[ product image ]</span>
+        </div>
+        <span style="font-size:9px;color:var(--ce-gray-900);letter-spacing:3px;">add hero image in theme editor</span>
+      </div>
+    {% endif %}
+
+    {% if section.settings.show_stock_badge and section.settings.stock_count != blank %}
+      <div class="ce-stock-overlay" style="position:absolute;top:16px;right:16px;background:var(--ce-black-soft);border:1px solid var(--ce-border-mid);padding:6px 12px;">
+        <span style="font-family:var(--ce-font-mono);font-size:9px;color:var(--ce-purple);letter-spacing:3px;text-transform:uppercase;">
+          {{ section.settings.stock_count }} left
+        </span>
+      </div>
+    {% endif %}
+
+  </div>
+
+</section>
+
+{% schema %}
+{
+  "name": "CE — Hero",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "drop_tag",
+      "label": "Drop tag (e.g. drop 002 — now live)",
+      "default": "drop 002 — now live"
+    },
+    {
+      "type": "text",
+      "id": "hero_line_1",
+      "label": "Hero line 1",
+      "default": "wear"
+    },
+    {
+      "type": "text",
+      "id": "hero_line_2",
+      "label": "Hero line 2",
+      "default": "the"
+    },
+    {
+      "type": "text",
+      "id": "hero_line_3",
+      "label": "Hero line 3 (purple)",
+      "default": "glitch."
+    },
+    {
+      "type": "text",
+      "id": "subtext",
+      "label": "Subtext",
+      "default": "clothing for the ones the system\ncouldn't categorize."
+    },
+    {
+      "type": "text",
+      "id": "cta_primary_label",
+      "label": "Primary button label",
+      "default": "ENTER THE DROP"
+    },
+    {
+      "type": "url",
+      "id": "cta_primary_url",
+      "label": "Primary button URL"
+    },
+    {
+      "type": "text",
+      "id": "cta_secondary_label",
+      "label": "Secondary button label",
+      "default": "VIEW ARCHIVE"
+    },
+    {
+      "type": "url",
+      "id": "cta_secondary_url",
+      "label": "Secondary button URL"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero_image",
+      "label": "Hero product image"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stock_badge",
+      "label": "Show stock badge",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "stock_count",
+      "label": "Units remaining (e.g. 12)",
+      "default": "12"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CE — Hero"
+    }
+  ]
+}
+{% endschema %}

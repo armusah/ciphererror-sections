@@ -1,0 +1,157 @@
+{% comment %}
+  ciphererror — Featured Products / Drop Grid Section
+  File: sections/ce-drop-grid.liquid
+{% endcomment %}
+
+<section class="ce-drop-grid ce-border-bottom">
+
+  <div class="ce-flex-between ce-padding-sm ce-border-bottom">
+    <div>
+      {% if section.settings.drop_number != blank %}
+        <span class="ce-section-tag">// {{ section.settings.drop_number }}</span>
+      {% endif %}
+      {% if section.settings.title != blank %}
+        <h2 style="margin:0;font-size:22px;color:var(--ce-white);">{{ section.settings.title }}</h2>
+      {% endif %}
+    </div>
+    {% if section.settings.view_all_url != blank %}
+      <a href="{{ section.settings.view_all_url }}" class="ce-label" style="color:var(--ce-gray-800);letter-spacing:2px;transition:color 0.15s ease;">
+        view all →
+      </a>
+    {% endif %}
+  </div>
+
+  {% assign collection = collections[section.settings.collection] %}
+
+  {% if collection != blank and collection.products.size > 0 %}
+    <div style="display:grid;grid-template-columns:repeat({{ section.settings.columns }},1fr);">
+
+      {% for product in collection.products limit: section.settings.product_limit %}
+        {% assign drop_index = forloop.index | prepend: '00' | slice: -3, 3 %}
+
+        <div class="ce-product-card" style="border-right:{% unless forloop.last %}1px solid var(--ce-border){% else %}none{% endunless %};border-bottom:1px solid var(--ce-border);">
+
+          <a href="{{ product.url }}" style="display:block;text-decoration:none;">
+
+            <div class="ce-glitch-wrap" style="height:240px;background:var(--ce-black-mid);border-bottom:1px solid var(--ce-border);overflow:hidden;position:relative;">
+              {% if product.featured_image %}
+                <img
+                  src="{{ product.featured_image | image_url: width: 600 }}"
+                  alt="{{ product.featured_image.alt | default: product.title }}"
+                  width="600"
+                  loading="lazy"
+                  style="width:100%;height:100%;object-fit:cover;transition:transform 0.4s ease;"
+                  onmouseover="this.style.transform='scale(1.04)'"
+                  onmouseout="this.style.transform='scale(1)'"
+                />
+              {% else %}
+                <div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;">
+                  <span style="font-size:10px;color:var(--ce-gray-900);letter-spacing:2px;">[ product image ]</span>
+                </div>
+              {% endif %}
+
+              {% if product.available == false %}
+                <div style="position:absolute;top:12px;left:12px;background:var(--ce-black-soft);border:1px solid var(--ce-border);padding:4px 10px;">
+                  <span style="font-family:var(--ce-font-mono);font-size:9px;color:var(--ce-gray-800);letter-spacing:2px;text-transform:uppercase;">signal lost</span>
+                </div>
+              {% endif %}
+
+            </div>
+
+            <div style="padding:16px;">
+              <span class="ce-drop-label">{{ section.settings.drop_number }} // {{ drop_index }}</span>
+              <div style="font-family:var(--ce-font-mono);font-size:13px;font-weight:700;color:var(--ce-gray-100);margin-bottom:6px;text-transform:lowercase;">
+                {{ product.title }}
+              </div>
+              <div style="font-family:var(--ce-font-mono);font-size:13px;color:var(--ce-gray-400);">
+                {{ product.price | money }}
+              </div>
+              {% if product.available %}
+                {% assign variant = product.variants.first %}
+                {% if variant.inventory_quantity > 0 and variant.inventory_quantity <= section.settings.low_stock_threshold %}
+                  <span class="ce-stock-badge">{{ variant.inventory_quantity }} units left — no restock</span>
+                {% elsif product.available %}
+                  <span class="ce-stock-badge" style="color:var(--ce-gray-800);">in stock</span>
+                {% endif %}
+              {% else %}
+                <span class="ce-stock-badge ce-stock-badge--gone">sold out — no restock</span>
+              {% endif %}
+            </div>
+
+          </a>
+
+        </div>
+      {% endfor %}
+
+    </div>
+
+  {% else %}
+    <div style="padding:60px 32px;text-align:center;">
+      <span class="ce-section-tag">// no products found</span>
+      <p style="font-size:12px;color:var(--ce-gray-800);">select a collection in the theme editor to display products here.</p>
+    </div>
+  {% endif %}
+
+</section>
+
+{% schema %}
+{
+  "name": "CE — Drop Grid",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "drop_number",
+      "label": "Drop number label (e.g. 002)",
+      "default": "002"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section title",
+      "default": "current drop"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection to display"
+    },
+    {
+      "type": "range",
+      "id": "product_limit",
+      "label": "Number of products",
+      "min": 2,
+      "max": 9,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "select",
+      "id": "columns",
+      "label": "Columns",
+      "options": [
+        { "value": "2", "label": "2 columns" },
+        { "value": "3", "label": "3 columns" },
+        { "value": "4", "label": "4 columns" }
+      ],
+      "default": "3"
+    },
+    {
+      "type": "number",
+      "id": "low_stock_threshold",
+      "label": "Low stock warning threshold",
+      "default": 15
+    },
+    {
+      "type": "url",
+      "id": "view_all_url",
+      "label": "View all link URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CE — Drop Grid"
+    }
+  ]
+}
+{% endschema %}

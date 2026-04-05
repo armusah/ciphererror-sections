@@ -1,0 +1,68 @@
+{% comment %}
+  ciphererror — Announcement Ticker Section
+  File: sections/ce-ticker.liquid
+  Place this above the header in theme.liquid, or use as a standalone section
+{% endcomment %}
+
+{% if section.settings.show_ticker %}
+<div class="ce-ticker" style="background:var(--ce-purple);padding:9px 0;overflow:hidden;white-space:nowrap;">
+  <div class="ce-ticker__inner" style="display:inline-block;animation:ce-ticker-scroll {{ section.settings.speed }}s linear infinite;">
+    {% assign message = section.settings.message %}
+    {% assign separator = section.settings.separator | default: '//' %}
+    {% for i in (1..8) %}
+      <span style="font-family:var(--ce-font-mono);font-size:11px;color:#EEEDFE;letter-spacing:0.25em;text-transform:uppercase;padding:0 24px;">
+        {{ message }}
+      </span>
+      <span style="font-family:var(--ce-font-mono);font-size:11px;color:#3C3489;padding:0 8px;">{{ separator }}</span>
+    {% endfor %}
+  </div>
+</div>
+
+<style>
+  @keyframes ce-ticker-scroll {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+</style>
+{% endif %}
+
+{% schema %}
+{
+  "name": "CE — Ticker",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_ticker",
+      "label": "Show ticker",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "message",
+      "label": "Ticker message",
+      "default": "DROP 002 — FRIDAY — LIMITED UNITS — NO RESTOCK"
+    },
+    {
+      "type": "text",
+      "id": "separator",
+      "label": "Separator between messages",
+      "default": "//"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Scroll speed (seconds — lower = faster)",
+      "min": 10,
+      "max": 40,
+      "step": 5,
+      "default": 20
+    }
+  ],
+  "presets": [
+    {
+      "name": "CE — Ticker"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,97 @@
+{% comment %}
+  ciphererror — Brand Statement Section
+  File: sections/ce-brand-statement.liquid
+{% endcomment %}
+
+<section class="ce-border-top ce-border-bottom" style="display:grid;grid-template-columns:1fr 1fr;min-height:360px;">
+
+  <div class="ce-padding" style="border-right:1px solid var(--ce-border);display:flex;flex-direction:column;justify-content:center;">
+
+    {% if section.settings.tag != blank %}
+      <span class="ce-section-tag">// {{ section.settings.tag }}</span>
+    {% endif %}
+
+    {% if section.settings.title != blank %}
+      <h2 style="font-size:clamp(22px,3vw,36px);color:var(--ce-white);margin-bottom:16px;line-height:1.15;">
+        {{ section.settings.title }}
+      </h2>
+    {% endif %}
+
+    {% if section.settings.body != blank %}
+      <p style="font-family:var(--ce-font-sans);font-size:13px;color:var(--ce-gray-600);line-height:1.85;margin-bottom:28px;">
+        {{ section.settings.body }}
+      </p>
+    {% endif %}
+
+    {% if section.settings.cta_label != blank %}
+      <div>
+        <a href="{{ section.settings.cta_url }}" class="button button--secondary">
+          {{ section.settings.cta_label }} →
+        </a>
+      </div>
+    {% endif %}
+
+  </div>
+
+  <div style="background:var(--ce-black-mid);display:flex;align-items:center;justify-content:center;padding:48px;">
+    <div class="ce-code-block">
+      <div><span class="ce-hi">if</span> (you.fit(default)) {</div>
+      <div>&nbsp;&nbsp;return elsewhere;</div>
+      <div>}</div>
+      <div>&nbsp;</div>
+      <div><span class="ce-hi">cipher</span>error.<span class="ce-hi">run</span>();</div>
+      <div>&nbsp;</div>
+      <div><span class="ce-hi">//</span> signal detected.</div>
+      <div><span class="ce-hi">//</span> welcome.</div>
+    </div>
+  </div>
+
+</section>
+
+<style>
+  .ce-code-block { font-family: var(--ce-font-mono); font-size: 13px; color: #2a2a2a; line-height: 2.2; letter-spacing: 0.05em; }
+  .ce-code-block .ce-hi { color: var(--ce-purple); }
+</style>
+
+{% schema %}
+{
+  "name": "CE — Brand Statement",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "tag",
+      "label": "Section tag",
+      "default": "signal origin"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Title",
+      "default": "not a bug.\na feature."
+    },
+    {
+      "type": "textarea",
+      "id": "body",
+      "label": "Body text",
+      "default": "ciphererror exists for people who don't render correctly in the default world. clothing built from the parts that didn't fit. every drop is limited. nothing restocks."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Button label",
+      "default": "READ THE SIGNAL"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Button URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "CE — Brand Statement"
+    }
+  ]
+}
+{% endschema %}
